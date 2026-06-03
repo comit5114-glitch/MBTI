@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 숨겨진 성향 찾기</title>
+    <meta name="description" content="나의 성향을 알아보는 MBTI 테스트">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="hill-silhouette"></div>
+    <canvas id="starCanvas" class="star-canvas"></canvas>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active neo-card">
+            <div class="main-illustration">
+                <div class="character">👻</div>
+            </div>
+            <h1>나의 숨겨진 성향 찾기</h1>
+            <div class="info-badges">
+                <span class="badge participant-badge">🔥 현재 1,234,567명 참여!</span>
+                <span class="badge time-badge">⏱️ 소요 시간 단 2분!</span>
+            </div>
+            <button id="start-btn" class="primary-btn pulse-anim">테스트 시작하기</button>
+        </section>
+
+        <!-- Question Screen -->
+        <section id="question-screen" class="screen">
+            <div class="progress-bar-container neo-border">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="question-card neo-card">
+                <div class="question-number" id="q-number">Q1.</div>
+                <h2 id="q-title" class="question-title">질문 제목</h2>
+            </div>
+
+            <div class="options-container">
+                <button id="option-a" class="option-btn neo-btn">옵션 A</button>
+                <button id="option-b" class="option-btn neo-btn">옵션 B</button>
+            </div>
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-screen" class="screen neo-card">
+            <div class="loading-character">⚙️</div>
+            <h2>결과 분석 중...</h2>
+            <p>당신의 답변을 바탕으로 성향을 분석하고 있습니다.</p>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="capture-area">
+                <h2>나의 테스트 결과는?</h2>
+                <div class="mbti-result" id="mbti-result"></div>
+                <img id="mbti-image" class="mbti-image" src="" alt="MBTI 캐릭터">
+                <div class="mbti-desc" id="mbti-desc"></div>
+                
+                <div class="mbti-details neo-border">
+                    <div class="detail-item">
+                        <span class="detail-label">💡 성격 특징</span>
+                        <span class="detail-value" id="mbti-trait"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🎨 어울리는 색상</span>
+                        <span class="detail-value" id="mbti-color"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">💼 추천 직업</span>
+                        <span class="detail-value" id="mbti-job"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🤝 찰떡궁합 성향</span>
+                        <span class="detail-value" id="mbti-match"></span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="resultChart"></canvas>
+                </div>
+            </div>
+
+            <div class="floating-actions">
+                <button id="save-image-btn" class="action-btn save-btn neo-btn">💾 이미지 저장하기</button>
+                <button id="share-btn" class="action-btn share-btn neo-btn">📤 결과 공유하기</button>
+                <button id="restart-btn" class="action-btn restart-btn neo-btn">🔄 다시 하기</button>
+            </div>
+        </section>
+    </div>
+    <script src="images.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
